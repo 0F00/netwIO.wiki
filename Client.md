@@ -1,5 +1,5 @@
 ### Authenticate :
-# Login :
+### # Login :
 
 `BasePlayer.Authenticate(GameId, Username, Password, OnConn, OnError);`
 
