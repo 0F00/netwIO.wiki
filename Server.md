@@ -1,0 +1,52 @@
+Introduction to the Server :
+
+MasterServer :
+
+The Master Server handle the Questions from the Clients, like Create/Join/CreateJoinRoom.
+The Client connect to the Master Server with a WebSocket Connection, first at all before a Client can do anything he must authenticate him. Then the Client can say that he wanna try to "CreateJoinRoom". The MasterServer search in his List if any Server spawned with the given Context.
+
+If their isnt any GameServer, the Master Server will spawn a new Instance of the RoomType with the given RoomName.
+And if the GameServer is correctly spawned, the Master Server will let the Client know on which Port the GameServer listen.
+
+Construction of a GameServer Class :
+
+`using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+//The Namespace must be "netwIO.Server" else the MasterServer cant read the Code.
+namespace netwIO.Server
+{
+    //"GameCode" is the RoomType which be called from Client and found by the Master Server.
+    public class GameCode : BaseClass
+    {
+        //This Method is invoked from the MasterServer when the GameServer is spawned.
+        public override void GameStarted()
+        {
+            Debug.Log("Game Started.");
+        }
+        //This Method is invoked from the MasterServer when GameServer is stopped/closed.
+        public override void GameClosed()
+        {
+            Debug.Log("Game Closed.");
+        }
+        //This Method is invoked when a Player join the GameServer.
+        public override void UserJoined(Player player)
+        {
+            Debug.Log("Player Joined : " + player.Username);
+        }
+        //This Method is invoked a Player left the GameServer.
+        public override void UserLeft(Player player)
+        {
+            Debug.Log("User Left : " + player.Username);
+        }
+        //This Method is invoked when the Server get a Message from the Client.
+        public override void OnMessage(Player player, Message m)
+        {
+            Debug.Log("Got Message from : " + player.Username);
+        }
+    }
+}
+`
