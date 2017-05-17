@@ -10,7 +10,7 @@ And if the GameServer is correctly spawned, the Master Server will let the Clien
 
 Construction of a GameServer Class :
 
-`
+```
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,4 +50,4 @@ namespace netwIO.Server
         }
     }
 }
-`
+```
