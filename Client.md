@@ -1,5 +1,5 @@
 ### Authenticate :
-## Login :
+# Login :
 
 `BasePlayer.Authenticate(GameId, Username, Password, OnConn, OnError);`
 
@@ -7,7 +7,7 @@ GameId is the reference that let the Server know in which DB the Player is saved
 OnConn is the Callback from the Server to let the Client know that the Login Process is success.
 OnError occurs when a Error is thrown.
 
-## Register :
+# Register :
 
 `BasePlayer.Register(GameId, Username, Password, Email, OnReg, OnError);`
 
