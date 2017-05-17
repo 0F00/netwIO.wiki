@@ -1,6 +1,6 @@
-Introduction to the Server :
+# Introduction to the Server :
 
-MasterServer :
+### MasterServer :
 
 The Master Server handle the Questions from the Clients, like Create/Join/CreateJoinRoom.
 The Client connect to the Master Server with a WebSocket Connection, first at all before a Client can do anything he must authenticate him. Then the Client can say that he wanna try to "CreateJoinRoom". The MasterServer search in his List if any Server spawned with the given Context.
@@ -8,7 +8,7 @@ The Client connect to the Master Server with a WebSocket Connection, first at al
 If their isnt any GameServer, the Master Server will spawn a new Instance of the RoomType with the given RoomName.
 And if the GameServer is correctly spawned, the Master Server will let the Client know on which Port the GameServer listen.
 
-Construction of a GameServer Class :
+### Construction of a GameServer Class :
 
 ```
 using System;
