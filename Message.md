@@ -9,6 +9,12 @@ Message msg = Message.Create("PacketType");
 msg.Add("Type", arg);
 ```
 
+### Read Message :
+
+```
+float Type = msg.GetFloat("Type");
+```
+
 ### Send Message :
 
 Serverside:
