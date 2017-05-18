@@ -12,6 +12,9 @@ msg.Add("Type", arg);
 ### Send Message :
 
 Serverside:
+
 `player.Send(msg);`
+
 or Clientside :
+
 `client.Send(msg);`
