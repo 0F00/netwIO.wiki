@@ -55,16 +55,25 @@ namespace netwIO.Server
 # Inherited Methods and Functions from BaseClass
 
 `public override void OnGameStarted()`
+
 This Method is invoked on Game starts.
 
+
 `public override void OnGameClosed()`
+
 This Method is invoked when the Game stops.
 
+
 `public override void OnPlayerJoined(Player player)`
+
 This Method is invoked when a Players joins.
 
+
 `public override void OnPlayerLeft(Player player)`
+
 This Method is invoked when a Player left the Game.
 
+
 `List<Player> Players`
+
 With this Method you can give out every Player which is connected with the GameServer.
