@@ -22,8 +22,6 @@ namespace netwIO.Server
 {
     public static class GlobalSettings
     {
-        //GameId is the name from the Database where the Data from the Players is saved.
-        public static string GameId = "GameId-12345";
         //ConnectionStrin is the Login Data to the Mysql Db.
         public static string ConnectionString = "";
     }
