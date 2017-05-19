@@ -20,6 +20,13 @@ using System.Threading.Tasks;
 //The Namespace must be "netwIO.Server" else the MasterServer cant read the Code.
 namespace netwIO.Server
 {
+    public static class GlobalSettings
+    {
+        //GameId is the name from the Database where the Data from the Players is saved.
+        public static string GameId = "GameId-12345";
+        //ConnectionStrin is the Login Data to the Mysql Db.
+        public static string ConnectionString = "";
+    }
     //With these Attribute you can switch on which Protocol the RoomType runs. (Only Tcp at this Time avaible)
     [Settings(Protocol = ProtocolType.Tcp)]
     //"GameCode" is the RoomType which be called from Client and found by the Master Server.
