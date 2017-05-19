@@ -20,6 +20,8 @@ using System.Threading.Tasks;
 //The Namespace must be "netwIO.Server" else the MasterServer cant read the Code.
 namespace netwIO.Server
 {
+    //With these Attribute you can switch on which Protocol the RoomType runs. (Only Tcp at this Time avaible)
+    [Settings(Protocol = ProtocolType.Tcp)]
     //"GameCode" is the RoomType which be called from Client and found by the Master Server.
     public class GameCode : BaseClass
     {
