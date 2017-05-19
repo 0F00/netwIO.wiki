@@ -12,7 +12,10 @@ msg.Add("Type", arg);
 ### Read Message :
 
 ```
-float Type = msg.GetFloat("Type");
+float val = msg.GetFloat("val");
+string val = msg.GetString("val");
+int val = msg.GetInt("val");
+bool val = msg.GetBoolean("val");
 ```
 
 ### Send Message :
