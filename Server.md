@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using netwIO;
 
 //The Namespace must be "netwIO.Server" else the MasterServer cant read the Code.
 namespace netwIO.Server
