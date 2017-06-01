@@ -16,45 +16,65 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using netwIO;
-
-//The Namespace must be "netwIO.Server" else the MasterServer cant read the Code.
+ 
 namespace netwIO.Server
 {
+    //GlobalSettigs
+    //ConnectionString is the LoginData to the MySql Server.
     public static class GlobalSettings
     {
-        //ConnectionStrin is the Login Data to the Mysql Db.
-        public static string ConnectionString = "";
+        public static string ConnectionString = "Server=xxx.xxx.xxx.xx; database=xxxxxxxx; UID=xxxxxx; password=xxxxxxxxxx";
     }
-    //With these Attribute you can switch on which Protocol the RoomType runs. (Only Tcp at this Time avaible)
-    [Settings(Protocol = ProtocolType.Tcp)]
-    //"GameCode" is the RoomType which be called from Client and found by the Master Server.
-    public class GameCode : BaseClass
+    //Here comes ur Variable from the Player.
+    //Like Coins, Credits, Level
+    public class Player : BasePlayer
     {
-        //This Method is invoked from the MasterServer when the GameServer is spawned.
+        public int Level = 0;
+    }
+    //This an Instance of the GameServer.
+    //The Class Name is the RoomType
+    //This Class will be created when a Player create a Room with this Type.
+    [Settings(Protocol = ProtocolType.Tcp)]
+    public class GameCode : BaseClass<Player>
+    {
+        //With this Variable u can reach all Players connected to the GameServer.
+        public override List<Player> Players { get => base.Players; set => base.Players = value; }
+ 
+        //Will be invoked when the a Instance of this Type is created.
         public override void GameStarted()
         {
-            Debug.Log("Game Started.");
+            Debug.Log("Game Started. Instance 1");
         }
-        //This Method is invoked from the MasterServer when GameServer is stopped/closed.
+ 
+        //Dont Work at this Time.
         public override void GameClosed()
         {
             Debug.Log("Game Closed.");
         }
-        //This Method is invoked when a Player join the GameServer.
+        //Will be invoked when a Player Joins.
         public override void UserJoined(Player player)
         {
+            Debug.Log(player.Level);
             Debug.Log("Player Joined : " + player.Username);
         }
-        //This Method is invoked a Player left the GameServer.
+ 
+        //This is invoked when a Player lefts the Game.
         public override void UserLeft(Player player)
         {
             Debug.Log("User Left : " + player.Username);
         }
-        //This Method is invoked when the Server get a Message from the Client.
+        //This is invoked when a Player sends a Message to the Server.
         public override void OnMessage(Player player, Message m)
         {
-            Debug.Log("Got Message from : " + player.Username);
+            switch (m.Type)
+            {
+                case "LoginPlayer":
+                    Message msg = Message.Create("OnMove");
+                    msg.Add("pos", new Vector3(1, 2, 3));
+                    return;
+            }
+            Debug.Log("MessageType : " + m.Type);
+            Debug.LogWarning("Unknown Message from a Player. This occurs when a MessageType is not implemented.");
         }
     }
 }
