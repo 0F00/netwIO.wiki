@@ -1,5 +1,5 @@
-[https://github.com/0F00/netwIO/wiki/Client](Client)
+[Server](https://github.com/0F00/netwIO/wiki/Server)
 
-[https://github.com/0F00/netwIO/wiki/Server](Server)
+[Client](https://github.com/0F00/netwIO/wiki/Client)
 
 [Message](https://github.com/0F00/netwIO/wiki/Message)
