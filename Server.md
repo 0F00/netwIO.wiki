@@ -27,6 +27,7 @@ namespace netwIO.Server
     }
     //Here comes ur Variable from the Player.
     //Like Coins, Credits, Level
+    //Every Player has his own Instance of this Class.
     public class Player : BasePlayer
     {
         public int Level = 0;
@@ -37,8 +38,8 @@ namespace netwIO.Server
     [Settings(Protocol = ProtocolType.Tcp)]
     public class GameCode : BaseClass<Player>
     {
-        //With this Variable u can reach all Players connected to the GameServer.
-        public override List<Player> Players { get => base.Players; set => base.Players = value; }
+        //Here you can List all your Players
+        public List<Player> Players = new List<Player>();
  
         //Will be invoked when the a Instance of this Type is created.
         public override void GameStarted()
@@ -54,6 +55,7 @@ namespace netwIO.Server
         //Will be invoked when a Player Joins.
         public override void UserJoined(Player player)
         {
+            Players.Add(player);
             Debug.Log(player.Level);
             Debug.Log("Player Joined : " + player.Username);
         }
@@ -62,6 +64,7 @@ namespace netwIO.Server
         public override void UserLeft(Player player)
         {
             Debug.Log("User Left : " + player.Username);
+            Players.Remove(player);
         }
         //This is invoked when a Player sends a Message to the Server.
         public override void OnMessage(Player player, Message m)
@@ -101,7 +104,3 @@ This Method is invoked when a Players joins.
 
 This Method is invoked when a Player left the Game.
 
-
-`List<Player> Players`
-
-With this Method you can give out every Player which is connected with the GameServer.
