@@ -1,7 +1,7 @@
 # Authenticate :
 ### Login :
 
-`BasePlayer.Authenticate(GameId, Username, Password, OnConn, OnError);`
+`BasePlayer.Authenticate(GameId, Username, Password, RegionCode, OnConn, OnError);`
 
 GameId is the reference that let the Server know in which DB the Player is saved.
 OnConn is the Callback from the Server to let the Client know that the Login Process is success.
@@ -9,7 +9,7 @@ OnError occurs when a Error is thrown.
 
 ### Register :
 
-`BasePlayer.Register(GameId, Username, Password, Email, OnReg, OnError);`
+`BasePlayer.Register(GameId, Username, Password, Email, RegionCode, OnReg, OnError);`
 
 GameId is the reference that let the Server know in which DB the Player is saved.
 OnReg is the Callback from the Server to let the Client know that the Register Process is success.
@@ -35,15 +35,10 @@ RoomType is the Type which is declared Serverside with the Classname.
 RoomName is the Name of the Room like : "Manuel's_Game".
 Visible is the Boolean State which means that the Game/Room is given out when a Client uses Multiplayer.ListRooms();
 
-`Client.Multiplayer.JoinRoom(client, RoomType, RoomName, OnJoinedSuccess, OnError);`
 
-This Method connect to the Master Server and let them give out the given Room.
-Error occurs if any Room with the given Preference doesnt exist.
+# ServerEndPoint :
 
-`Client.Multiplayer.CreateRoom(client, RoomType, RoomName, visible, OnJoinedSuccess, OnError);`
+`client.ServerEndPoint = "127.0.0.1";`
 
-`Client.Multiplayer.ListRooms();
-
-> Doesn't implemented at this Time.
-
+With this Method you can say that the GameServer is running on your local Machine.
 
