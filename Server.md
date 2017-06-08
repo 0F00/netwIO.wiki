@@ -104,3 +104,30 @@ This Method is invoked when a Players joins.
 
 This Method is invoked when a Player left the Game.
 
+
+
+# BasePlayer :
+
+
+## Properties :
+
+
+`Player.Username;`
+
+The Username from the connected User.
+
+
+`Player.UserId;`
+
+The UserId from the connected User.
+(If the User isn't loggedIn this UserId is random generated.)
+
+
+
+## Functions :
+
+
+`player.Send(Message);`
+
+This Function will Send a Message to the Player.
+
