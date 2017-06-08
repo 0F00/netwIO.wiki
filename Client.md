@@ -41,4 +41,5 @@ Visible is the Boolean State which means that the Game/Room is given out when a 
 `client.ServerEndPoint = "127.0.0.1";`
 
 With this Method you can say that the GameServer is running on your local Machine.
+When this Argument is Empty the Client connects on the Global Server.
 
